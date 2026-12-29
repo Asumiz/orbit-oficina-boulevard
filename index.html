@@ -1,37 +1,263 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oficina Mecânica Boulevard — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#111827;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#111827,#38bdf833)}h1{margin:6px 0;font-size:34px}.acc{color:#38bdf8}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #38bdf8;color:#38bdf8;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#38bdf8;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #38bdf855;border-radius:14px;cursor:pointer}.svc.sel{background:#38bdf8;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#38bdf8;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #38bdf8;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#38bdf8;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#38bdf8;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina Mecânica Boulevard — Mecânica e eletrônica em Barueri</title>
+<meta name="description" content="Protótipo Orbit de site institucional e presença no Google para a Oficina Mecânica Boulevard, Av. Itaqui 543, Jardim Belval, Barueri.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"DM Sans",system-ui,sans-serif;background:#fff7ec;color:#1c1710;line-height:1.6}
+:root{--orange:#f96d00;--orange2:#ff8a2a;--red:#d81f26;--ink:#191410;--mut:#6f6255;--card:#fff;--line:#ecdcc8;--ok:#1faa55}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,247,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:13px;text-decoration:none}.logo img{width:54px;height:54px;object-fit:cover;border-radius:14px}
+.logo b{font-family:"DM Serif Display";font-size:20px;display:block;line-height:1}.logo small{letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:24px;font-weight:700;font-size:14px}nav a{text-decoration:none}nav a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff7ec;border:0;padding:15px 26px;border-radius:999px;font:700 15px "DM Sans";cursor:pointer;text-decoration:none;transition:.2s}.btn:hover{background:var(--orange);transform:translateY(-2px)}
+.btn.orange{background:var(--orange);color:#fff}.btn.orange:hover{background:var(--red)}.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.wa{background:var(--ok);color:#fff}
+.hero{padding:64px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -10% -42% -10%;height:60%;background:radial-gradient(ellipse at center,rgba(249,109,0,.28),transparent 65%)}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:block}
+.hero h1{font-size:clamp(46px,8vw,96px);margin:26px auto 18px;max-width:900px}.hero h1 em{color:var(--orange)}
+.hero p.lead{max-width:640px;margin:auto;font-size:19px;color:#4c4236}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px;position:relative;z-index:2}
+.hero-photo{position:relative;z-index:1;max-width:980px;margin:52px auto 0;padding:0 22px}
+.hero-photo img{width:100%;height:min(560px,62vw);object-fit:cover;border-radius:260px 260px 28px 28px;border:6px solid #fff;box-shadow:0 34px 80px rgba(120,60,0,.28)}
+.hero-card{position:absolute;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 18px 44px rgba(90,45,0,.22);text-align:left;max-width:250px}
+.hero-card b{font-family:"DM Serif Display";font-size:20px;display:block}.hero-card span{color:var(--mut);font-size:13px}
+.hc1{left:6%;bottom:44px}.hc2{right:6%;top:64px}.stars{color:#f5a623;letter-spacing:2px}
+section{padding:92px 0}.center{text-align:center;max-width:720px;margin:0 auto 46px}
+.tag{color:var(--orange);font-weight:900;letter-spacing:.26em;text-transform:uppercase;font-size:12px}
+.center h2,.sec h2{font-size:clamp(34px,5vw,56px);margin:14px 0}.center p,.sec p{color:var(--mut);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.2s}
+.scard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(120,60,0,.14);border-color:var(--orange2)}
+.scard .ic{width:52px;height:52px;border-radius:16px;background:#ffe9d2;display:grid;place-items:center;margin-bottom:16px}
+.scard h3{font-size:23px;margin-bottom:7px}.scard p{color:var(--mut);font-size:15px}.scard .go{color:var(--orange);font-weight:900;font-size:14px;margin-top:14px;display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.split>img{width:100%;height:540px;object-fit:cover;border-radius:28px}
+.check{list-style:none;padding:0;display:grid;gap:15px;margin-top:26px}.check li{display:flex;gap:13px}.check .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.google{background:var(--ink);color:#fff7ec;border-radius:44px;margin:0 18px;padding:84px 0}
+.google .center p{color:#cbbfae}.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.tab{background:transparent;border:1.5px solid #57493a;color:#fff7ec;border-radius:999px;padding:12px 22px;font:700 15px "DM Sans";cursor:pointer}.tab.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.gcard{max-width:680px;margin:auto;background:#fff;color:#202124;border-radius:26px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.4);font-family:Arial,sans-serif}
+.gcard .glogo{font-size:26px;font-weight:700;letter-spacing:-1px}.gcard .glogo span:nth-child(1){color:#4285f4}.gcard .glogo span:nth-child(2){color:#ea4335}.gcard .glogo span:nth-child(3){color:#fbbc05}.gcard .glogo span:nth-child(4){color:#4285f4}.gcard .glogo span:nth-child(5){color:#34a853}.gcard .glogo span:nth-child(6){color:#ea4335}
+.searchbar{display:flex;align-items:center;gap:12px;border:1px solid #dfe1e5;border-radius:999px;padding:13px 20px;margin:16px 0 24px;box-shadow:0 1px 6px rgba(32,33,36,.18);font-size:16px}
+.result{border-top:1px solid #ebebeb;padding:18px 2px}.result .site{font-size:13px;color:#4d5156}.result h3{font-family:Arial;font-size:20px;color:#1a0dab;margin:3px 0}.result p{font-size:14px;color:#4d5156}
+.profile{display:flex;gap:20px}.profile img{width:128px;height:128px;object-fit:cover;border-radius:18px}
+.profile h3{font-family:Arial;font-weight:700;font-size:25px}.profile .meta{color:#5f6368;font-size:14px;margin:5px 0}
+.gbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.gbtns span{border:1px solid #dadce0;color:#1a73e8;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+.mapmock{height:230px;border-radius:18px;background:linear-gradient(135deg,#e8f0e4,#d7e8f5);position:relative;overflow:hidden;margin-bottom:18px}
+.mapmock:before,.mapmock:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #d5dbe2}
+.mapmock:before{left:-10%;right:-10%;top:52%;height:34px;transform:rotate(-7deg)}.mapmock:after{top:-10%;bottom:-10%;left:58%;width:26px;transform:rotate(9deg)}
+.pin{position:absolute;left:56%;top:38%;z-index:2;background:var(--red);color:#fff;font-weight:900;padding:9px 14px;border-radius:999px 999px 999px 4px;box-shadow:0 10px 24px rgba(0,0,0,.25);font-size:14px}
+.avenue{position:absolute;left:16px;bottom:14px;z-index:2;background:#fff;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;color:#3c4043}
+.hidden{display:none!important}
+.checklist{display:grid;gap:12px;max-width:760px;margin:42px auto 0}
+.task{display:flex;gap:15px;align-items:flex-start;background:#26201a;border:1px solid #3d332a;border-radius:18px;padding:18px 20px;cursor:pointer;text-align:left;color:#fff7ec;font:inherit;width:100%}
+.task .box{flex:none;width:27px;height:27px;border-radius:8px;border:2px solid #8a7660;display:grid;place-items:center;font-weight:900;color:#fff}
+.task.done .box{background:var(--ok);border-color:var(--ok)}.task.done b{text-decoration:line-through;opacity:.65}
+.task small{display:block;color:#bfae9c;margin-top:2px}.progress{height:12px;background:#332a22;border-radius:999px;overflow:hidden;max-width:760px;margin:22px auto 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb03a);transition:.5s}
+.phone{max-width:390px;margin:auto;background:#0b141a;border-radius:38px;padding:13px;box-shadow:0 30px 70px rgba(90,45,0,.3)}
+.screen{border-radius:27px;overflow:hidden;background:#0b141a;color:#e9edef}.wa-head{background:#1f2c34;padding:13px 16px;display:flex;gap:12px;align-items:center}
+.wa-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}.wa-head b{display:block;line-height:1.1}.wa-head small{color:#8696a0}
+.chat{padding:18px 14px;min-height:320px;max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:9px;background:radial-gradient(circle at 80% 0,#14232d,#0b141a 60%)}
+.msg{max-width:84%;padding:10px 13px;border-radius:12px;font-size:14.5px;white-space:pre-line;animation:pop .3s}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.msg.in{background:#1f2c34;align-self:flex-start;border-top-left-radius:2px}.msg.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111b21}.quick button{background:transparent;border:1px solid #25d366;color:#25d366;border-radius:999px;padding:8px 13px;font:700 13px "DM Sans";cursor:pointer}
+.leads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.col{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;min-height:220px}
+.col h3{font-size:20px;display:flex;justify-content:space-between;margin-bottom:15px}.col h3 span{background:var(--orange);color:#fff;border-radius:999px;padding:0 11px;font-family:"DM Sans";font-size:14px;font-weight:900}
+.lead{background:#fff7ec;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px;cursor:pointer}.lead:hover{border-color:var(--orange)}
+.lead b{display:block}.lead small{color:var(--mut)}.lead .src{color:var(--orange);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}.metric{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.metric b{font-family:"DM Serif Display";font-size:40px;display:block;color:var(--orange)}.metric span{color:var(--mut);font-size:14px}
+.bars{display:grid;gap:12px;margin-top:28px}.bar{display:grid;grid-template-columns:190px 1fr 46px;gap:14px;align-items:center;font-size:14px;font-weight:700}
+.bar i{height:15px;background:#f3e4cf;border-radius:999px;display:block;overflow:hidden}.bar i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--red));border-radius:999px;transition:width 1s}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:520px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2.5px dashed #d8bd98;background:#fff;display:grid;place-items:center;font-family:"DM Serif Display";font-size:19px;color:#b3946d;cursor:pointer}
+.stamp.on{background:var(--orange);border:2.5px solid var(--orange);color:#fff;transform:rotate(-5deg)}
+.note{color:var(--mut);font-size:13px;margin-top:16px}footer{border-top:1px solid var(--line);padding:46px 0 110px;color:var(--mut)}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ok);color:#fff;font:900 15px "DM Sans";padding:15px 21px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(60,30,0,.35)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.vis{opacity:1;transform:none}
+@media(max-width:880px){nav{display:none}.svc,.leads{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.split>img{height:330px}.dash{grid-template-columns:1fr 1fr}.hero-card{display:none}.profile{flex-direction:column}.bar{grid-template-columns:120px 1fr 40px}section{padding:64px 0}.google{margin:0;border-radius:0}}
+@media(max-width:540px){.svc,.leads,.dash{grid-template-columns:1fr}}
 </style></head><body>
-<header><div style="font-size:52px">🚗</div><span class="badge">Protótipo Orbit · Site + Google/Instagram arrumados</span><h1>Oficina Mecânica Boulevard</h1><p class="sub">Barueri · Av. Itaqui 543<br> · WhatsApp 11 95243-3739</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
-<main>
-<section id="cliente"><div class="card"><h2>Pedir orçamento</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para Oficina Mecânica Boulevard. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Revisão", "Freios", "Suspensão", "Diagnóstico"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da Oficina Mecânica Boulevard 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da Oficina Mecânica Boulevard. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<header class="top"><div class="wrap"><a class="logo" href="#"><img src="assets/logo-real.jpg?v=2" alt="Logo real da Boulevard Auto Mecânica"><span><b>Boulevard</b><small>Auto Mecânica · Barueri</small></span></a>
+<nav><a href="#servicos">Serviços</a><a href="#google">Presença no Google</a><a href="#painel">Painel do dono</a><a href="#contato">Contato</a></nav>
+<a class="btn wa" style="margin-left:auto;padding:12px 20px" href="https://wa.me/5511952433739" target="_blank" rel="noopener">WhatsApp</a></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow"><i></i>Av. Itaqui, 543 · Jardim Belval · Barueri</span>
+<h1>A oficina que o bairro <em>procura no Google</em> — e encontra.</h1>
+<p class="lead">Mecânica geral, diagnóstico eletrônico, injeção, suspensão, freios, troca de óleo, limpeza de bicos e conserto de módulos (UCE). Site institucional e perfil no Google trabalhando juntos para o cliente te achar, confiar e chamar.</p>
+<div class="cta"><a class="btn orange" href="#google">Ver como o cliente encontra</a><a class="btn line" href="#servicos">Conhecer os serviços</a></div>
+</div>
+<div class="hero-photo"><img src="assets/hero.jpg?v=2" alt="Carro no elevador de uma oficina mecânica (foto ilustrativa Pexels)">
+<div class="hero-card hc1"><span class="stars">★★★★☆</span><b>4,3 no Google</b><span>Avaliação real do perfil, com 3 avaliações. Com o site e o perfil cuidados, esse número cresce.</span></div>
+<div class="hero-card hc2"><b>Seg–Sex · 9h às 18h</b><span>Horário real de atendimento na Av. Itaqui, 543.</span></div>
+</div>
+<p class="note">Logo real da Boulevard. Foto ilustrativa do segmento (Pexels).</p></div>
+
+<section id="servicos"><div class="wrap">
+<div class="center reveal"><p class="tag">Serviços reais da Boulevard</p><h2>Especialidade em eletrônica, cuidado em tudo</h2><p>É a lista que a própria oficina publica no perfil dela. Toque num serviço para ver a mensagem que o cliente manda no WhatsApp.</p></div>
+<div class="svc" id="svcGrid"></div></div></section>
+
+<section style="padding-top:0"><div class="wrap split">
+<img class="reveal" src="assets/diagnostico.jpg?v=2" alt="Mecânico fazendo diagnóstico no motor (foto ilustrativa Pexels)">
+<div class="sec reveal"><p class="tag">Diagnóstico eletrônico</p><h2>Luz acesa no painel não é adivinhação</h2>
+<p>Scanner, leitura de falhas e teste de módulo antes de trocar qualquer peça. É o diferencial que a Boulevard já tem — e que hoje quase ninguém descobre, porque não aparece na busca.</p>
+<ul class="check">
+<li><span class="dot">1</span><span><b>Diagnóstico primeiro.</b> A falha é encontrada e explicada antes do orçamento.</span></li>
+<li><span class="dot">2</span><span><b>Módulo (UCE) tem conserto.</b> Nem sempre precisa trocar a central inteira.</span></li>
+<li><span class="dot">3</span><span><b>Bico injetor limpo e testado.</b> Consumo e marcha lenta de volta ao normal.</span></li></ul></div>
+</div></section>
+
+<div class="google" id="google"><div class="wrap">
+<div class="center reveal"><p class="tag">Produto Orbit · Site + Google</p><h2>Como o cliente te encontra</h2>
+<p>Hoje quem pesquisa “oficina mecânica Barueri” ou “diagnóstico eletrônico perto de mim” decide em segundos. Alterne as abas e veja a jornada completa que a Orbit monta para a Boulevard.</p></div>
+<div class="tabs"><button class="tab on" data-t="busca">1 · Busca no Google</button><button class="tab" data-t="perfil">2 · Perfil da empresa</button><button class="tab" data-t="mapa">3 · Maps e rota</button></div>
+
+<div class="gcard gpanel" data-p="busca">
+<div class="glogo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+<div class="searchbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>oficina mecânica diagnóstico eletrônico Barueri</div>
+<div class="result"><div class="site">boulevardautomecanica.com.br <span style="color:#80868b">(domínio ilustrativo do protótipo)</span></div>
+<h3>Oficina Mecânica Boulevard — Av. Itaqui, 543, Barueri</h3>
+<p><span class="stars">★★★★☆</span> 4,3 · Mecânica geral, diagnóstico eletrônico, injeção, suspensão, freios, troca de óleo, limpeza de bicos e conserto de módulos (UCE).</p></div>
+<div class="result"><div class="site">instagram.com</div><h3>Oficina concorrente sem site</h3><p>Só rede social, sem endereço claro, sem horário, sem botão de WhatsApp. O cliente volta para o primeiro resultado.</p></div>
+<p class="note">Simulação de resultado de busca. A nota 4,3 e as 3 avaliações são reais do perfil atual.</p></div>
+
+<div class="gcard gpanel hidden" data-p="perfil">
+<div class="profile"><img src="assets/logo-real.jpg?v=2" alt="Logo real da Boulevard">
+<div><h3>Oficina Mecânica Boulevard</h3><div class="meta"><span class="stars">★★★★☆</span> <b>4,3</b> (3 avaliações) · Oficina mecânica</div>
+<div class="meta">Av. Itaqui, 543 — Jardim Belval, Barueri/SP · 06420-210</div>
+<div class="meta"><span style="color:#188038;font-weight:700">Aberto</span> · Fecha às 18:00 · Seg–Sex 9h–18h</div>
+<div class="meta">(11) 95243-3739</div>
+<div class="gbtns"><span>Ligar</span><span>Rotas</span><span>Site</span><span>WhatsApp</span></div></div></div>
+<p class="note">Perfil montado com dados reais encontrados. A Orbit completa fotos, serviços, descrição e link do site — e mantém tudo atualizado.</p></div>
+
+<div class="gcard gpanel hidden" data-p="mapa">
+<div class="mapmock"><span class="pin">Boulevard · Av. Itaqui, 543</span><span class="avenue">Jardim Belval · Barueri</span></div>
+<div class="result" style="border:0;padding-top:2px"><h3 style="color:#202124">Rota traçada, cliente na porta</h3>
+<p>Quem está com o carro falhando não lê site inteiro: toca em “Rotas” ou “Ligar”. Perfil completo no Maps transforma busca em carro entrando na oficina.</p></div></div>
+
+<div class="checklist" id="checklist"></div>
+<div class="progress"><i id="progBar"></i></div>
+<p class="note" id="progMsg" style="text-align:center;color:#cbbfae"></p>
+</div></div>
+
+<section><div class="wrap split">
+<div class="sec reveal"><p class="tag">Do Google para o WhatsApp</p><h2>Encontrou, confiou, chamou</h2>
+<p>O site não é enfeite: cada serviço tem botão que abre o WhatsApp da Boulevard já com a mensagem pronta. E quando o cliente chama fora do horário, a resposta automática segura o contato até a oficina abrir.</p>
+<p class="note">WhatsApp simulado e interativo ao lado — toque nos botões ou num serviço acima.</p></div>
+<div class="reveal"><div class="phone"><div class="screen">
+<div class="wa-head"><img src="assets/logo-real.jpg?v=2" alt="Logo Boulevard"><div><b>Oficina Mecânica Boulevard</b><small>Seg–Sex · 9h às 18h</small></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick"><button data-q="diag">Luz da injeção acesa</button><button data-q="onde">Onde vocês ficam?</button><button data-q="horario">Que horas abre?</button></div>
+</div></div></div>
+</div></section>
+
+<section id="painel" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<div class="center reveal"><p class="tag">Painel do dono · Orbit</p><h2>Quem chamou, de onde veio, o que falta responder</h2>
+<p>Todo contato do site e do Google cai nesta fila. Toque num cliente para avançar: novo contato, conversando, serviço fechado. <b>Dados fictícios de demonstração.</b></p></div>
+<div class="leads" id="leads"></div>
+<div class="dash">
+<div class="metric"><b data-count="612">0</b><span>vezes que a Boulevard apareceu no Google no mês (fictício)</span></div>
+<div class="metric"><b data-count="87">0</b><span>toques em “Ligar” e “Rotas” (fictício)</span></div>
+<div class="metric"><b data-count="54">0</b><span>conversas novas no WhatsApp (fictício)</span></div>
+<div class="metric"><b data-count="21">0</b><span>avaliações novas pedidas aos clientes (fictício)</span></div></div>
+<div class="bars" id="bars"></div>
+</div></section>
+
+<section><div class="wrap split">
+<div class="sec reveal"><p class="tag">Fidelidade Boulevard</p><h2>Cliente que volta, avalia e indica</h2>
+<p>Cartão digital de revisões: a cada serviço, um carimbo. No quarto, benefício — e o pedido de avaliação no Google vai junto, que é o que faz a nota 4,3 subir. Toque para simular.</p>
+<p class="note" id="stampMsg"></p></div>
+<div class="stamps reveal" id="stamps"></div>
+</div></section>
+
+<footer id="contato"><div class="wrap">
+<p><b style="color:var(--ink)">Oficina Mecânica Boulevard</b> · Av. Itaqui, 543 — Jardim Belval, Barueri/SP, 06420-210 · Seg–Sex 9h–18h<br>
+WhatsApp <a href="https://wa.me/5511952433739" target="_blank" rel="noopener">(11) 95243-3739</a></p>
+<p class="note">Protótipo criado pela Orbit para demonstração. Logo, serviços, endereço, horário, telefone e avaliação reais; fotos de oficina ilustrativas do segmento (Pexels); números do painel fictícios e rotulados.</p>
+</div></footer>
+<a class="float" href="https://wa.me/5511952433739" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+
+<script>
+const ICONS={gear:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+scan:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 11h3l2-3 2 5 2-2h1M9 21h6"/></svg>',
+drop:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z"/></svg>',
+disc:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.5" r="1" fill="#f96d00"/><circle cx="17.5" cy="15" r="1" fill="#f96d00"/><circle cx="6.5" cy="15" r="1" fill="#f96d00"/></svg>',
+spring:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><path d="M12 2v2M8 4h8l-8 4h8l-8 4h8l-8 4h8M12 20v2"/></svg>',
+chip:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f96d00" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg>'};
+const SVC=[["Mecânica geral","gear","Motor, câmbio e manutenção completa do carro, com diagnóstico antes de abrir qualquer coisa."],
+["Diagnóstico eletrônico","scan","Scanner e leitura de falhas para achar o problema de verdade, sem trocar peça no chute."],
+["Injeção eletrônica","scan","Sensores, atuadores e central revisados para o carro voltar a andar redondo."],
+["Suspensão","spring","Amortecedores, buchas e bandejas: conforto e segurança em rua esburacada."],
+["Freios","disc","Pastilhas, discos e fluido revisados. Freio não é item para adiar."],
+["Troca de óleo","drop","Óleo e filtro na especificação do seu motor, com registro para a próxima troca."],
+["Limpeza de bicos injetores","drop","Bicos limpos e testados em bancada: consumo e marcha lenta normalizados."],
+["Conserto de módulos (UCE)","chip","Reparo da central eletrônica quando dá para salvar — sem pagar uma nova à toa."]];
+const grid=document.getElementById('svcGrid');
+SVC.forEach(([n,ic,d])=>{const c=document.createElement('button');c.className='scard';
+c.innerHTML=`<span class="ic">${ICONS[ic]}</span><h3>${n}</h3><p>${d}</p><span class="go">Pedir pelo WhatsApp →</span>`;
+c.onclick=()=>{msg(`Olá! Vi no site da Boulevard e quero saber sobre ${n.toLowerCase()}. Podem me passar informações?`,'out');
+msg(`Claro! ${n} é um dos nossos serviços aqui na Av. Itaqui, 543. Me conta o modelo e ano do carro que já te passo os próximos passos.`,'in',900);
+document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'});};
+grid.appendChild(c);});
+
+/* abas google */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+document.querySelectorAll('.gpanel').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==t.dataset.t));});
+
+/* checklist presença */
+const TASKS=[["Perfil da empresa completo no Google","Endereço, horário, telefone e categoria certos — a base de tudo.",true],
+["Logo e fotos reais da oficina no perfil","Quem vê a fachada e a equipe confia mais e toca em “Rotas”.",false],
+["Serviços cadastrados um a um","Diagnóstico eletrônico e módulos (UCE) aparecem na busca certa.",false],
+["Site institucional rápido no celular","Serviços, endereço e botão de WhatsApp em toda página.",false],
+["Pedido de avaliação após cada serviço","É assim que 3 avaliações viram 30 — e a nota sobe.",false],
+["Responder avaliações e perguntas","Cliente respondido vira cliente que volta e indica.",false]];
+const cl=document.getElementById('checklist');
+function renderTasks(){cl.innerHTML='';let done=0;
+TASKS.forEach(([t,d,on],i)=>{if(on)done++;const b=document.createElement('button');b.className='task'+(on?' done':'');
+b.innerHTML=`<span class="box">${on?'✓':''}</span><span><b>${t}</b><small>${d}</small></span>`;
+b.onclick=()=>{TASKS[i][2]=!TASKS[i][2];renderTasks();};cl.appendChild(b);});
+const pct=Math.round(done/TASKS.length*100);
+document.getElementById('progBar').style.width=pct+'%';
+document.getElementById('progMsg').textContent=`Presença digital da Boulevard: ${pct}% pronta (${done} de ${TASKS.length}). Toque nos itens para simular a implantação Orbit.`;}
+renderTasks();
+
+/* whatsapp */
+const chat=document.getElementById('chat');
+function msg(t,who='in',delay=0){setTimeout(()=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;},delay);}
+msg('Olá! Aqui é a Oficina Mecânica Boulevard, na Av. Itaqui. Como posso ajudar?');
+const replies={diag:['A luz da injeção acendeu no meu carro','Isso a gente resolve com diagnóstico eletrônico: ligamos o scanner, lemos a falha e te explicamos antes de qualquer orçamento.\n\nQual o modelo e ano do carro?'],
+onde:['Onde vocês ficam?','Av. Itaqui, 543 — Jardim Belval, Barueri.\n\nNo Google é só tocar em “Rotas” que ele te traz até a porta.'],
+horario:['Que horas vocês abrem?','Segunda a sexta, das 9h às 18h.\n\nQuer deixar o carro já no começo do dia para diagnóstico?']};
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{const [q,a]=replies[b.dataset.q];msg(q,'out');msg('digitando…','in',500);setTimeout(()=>{if(chat.lastChild)chat.lastChild.remove();},1300);msg(a,'in',1400);});
+
+/* painel leads */
+const COLS=['Novo contato','Conversando','Serviço fechado'];
+let leads=[{n:'Paulo R. · Civic 2017',s:'Google · diagnóstico eletrônico',c:0},{n:'Aline S. · Onix 2021',s:'Site · troca de óleo',c:0},{n:'Jorge M. · Strada 2015',s:'Maps · suspensão',c:1},{n:'Camila F. · HB20 2020',s:'Google · limpeza de bicos',c:2}];
+function renderLeads(){const k=document.getElementById('leads');k.innerHTML='';
+COLS.forEach((name,ci)=>{const col=document.createElement('div');col.className='col';
+col.innerHTML=`<h3>${name}<span>${leads.filter(j=>j.c===ci).length}</span></h3>`;
+leads.filter(j=>j.c===ci).forEach(j=>{const d=document.createElement('div');d.className='lead';
+d.innerHTML=`<span class="src">${j.s}</span><b>${j.n}</b><small>${ci<2?'Toque para avançar →':'Pedir avaliação no Google ✓'}</small>`;
+d.onclick=()=>{if(j.c<2)j.c++;renderLeads();};col.appendChild(d);});k.appendChild(col);});}
+renderLeads();
+
+const barData=[['Buscas “oficina perto de mim”',88],['Toques em Rotas',64],['Ligações pelo perfil',52],['Visitas ao site',71]];
+document.getElementById('bars').innerHTML='<p class="note">De onde vem o cliente (demonstração fictícia)</p>'+barData.map(([n,v])=>`<div class="bar"><span>${n}</span><i><b data-w="${v}"></b></i><span>${v}%</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');
+e.target.querySelectorAll('[data-count]').forEach(el=>{let t=+el.dataset.count,v=0;const iv=setInterval(()=>{v+=Math.ceil(t/30);if(v>=t){v=t;clearInterval(iv);}el.textContent=v;},34);});
+e.target.querySelectorAll('.bar i b').forEach(b=>b.style.width=b.dataset.w+'%');}),{threshold:.16});
+document.querySelectorAll('.reveal,#painel').forEach(el=>io.observe(el));
+
+const st=document.getElementById('stamps');let stamps=1;
+function renderStamps(){st.innerHTML='';for(let i=0;i<4;i++){const d=document.createElement('button');d.className='stamp'+(i<stamps?' on':'');d.textContent=i<stamps?'B':(i+1);
+d.onclick=()=>{stamps=i+1;renderStamps();};st.appendChild(d);}
+document.getElementById('stampMsg').textContent=stamps>=4?'Cartão completo: benefício liberado e pedido de avaliação no Google enviado ao cliente.':`${stamps} de 4 carimbos. Faltam ${4-stamps} serviços para o benefício.`;}
+renderStamps();
 </script></body></html>
